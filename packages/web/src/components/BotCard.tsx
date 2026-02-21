@@ -32,6 +32,11 @@ export default function BotCard({ bot, onPause, onResume, onCancel }: BotCardPro
           <span className="text-xs text-zinc-500 truncate">
             {bot.taskType.replace(/_/g, " ")}
           </span>
+          <span
+            className={`text-[10px] uppercase font-bold px-1.5 py-0.5 rounded ${STATUS_COLORS[bot.status] || "bg-zinc-600"} text-white`}
+          >
+            {bot.status}
+          </span>
         </div>
         {isActive && (
           <div className="flex items-center gap-1 shrink-0">
@@ -83,11 +88,22 @@ export default function BotCard({ bot, onPause, onResume, onCancel }: BotCardPro
         {bot.steps.length === 0 ? (
           <p className="text-zinc-600 italic">Waiting for steps...</p>
         ) : (
-          bot.steps.slice(-8).map((step, i) => (
+          bot.steps.slice(-10).map((step, i) => (
             <div key={i} className="flex gap-2">
-              <span className="text-zinc-600 shrink-0">#{step.idx}</span>
-              <span className="text-amber-400 shrink-0">{step.action}</span>
-              <span className="text-zinc-400 truncate">{step.reasoning}</span>
+              <span className="text-zinc-600 shrink-0">
+                {step.idx >= 0 ? `#${step.idx}` : "!"}
+              </span>
+              <span
+                className={`shrink-0 ${step.action === "ERROR" ? "text-red-400" : "text-amber-400"}`}
+              >
+                {step.action}
+              </span>
+              <span
+                className={`truncate ${step.action === "ERROR" ? "text-red-300" : "text-zinc-400"}`}
+                title={step.reasoning}
+              >
+                {step.reasoning}
+              </span>
             </div>
           ))
         )}
